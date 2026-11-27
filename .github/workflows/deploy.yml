@@ -195,7 +195,12 @@ jobs:
       - name: Build preview
         env:
           SITE_URL: ${{ needs.preview-request.outputs.preview_url }}
-        run: uv run mkdocs build --strict
+        run: |
+          if [ -f properdocs.yml ]; then
+            uv run properdocs build --strict
+          else
+            uv run mkdocs build --strict
+          fi
 
       - name: Upload preview artifact
         uses: actions/upload-artifact@v4
