@@ -1,4 +1,4 @@
-"""MkDocs hook to inject a list of "see also" links into the page `links`.
+"""ProperDocs hook to inject a list of "see also" links into the page `links`.
 
 Collect recent pages (posts) which have a `date` in front-matter, sort newest-first,
 and inject into other pages with a `date` in front-matter as `links`.
@@ -7,11 +7,11 @@ and inject into other pages with a `date` in front-matter as `links`.
 import datetime
 from dataclasses import dataclass
 
-from mkdocs.config import Config
-from mkdocs.structure.files import Files
-from mkdocs.structure.nav import Link, Navigation
-from mkdocs.structure.pages import Page
-from mkdocs.utils.templates import TemplateContext
+from properdocs.config import Config
+from properdocs.structure.files import Files
+from properdocs.structure.nav import Link, Navigation
+from properdocs.structure.pages import Page
+from properdocs.utils.templates import TemplateContext
 
 
 N_RECENT = 3

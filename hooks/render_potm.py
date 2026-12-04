@@ -1,4 +1,4 @@
-"""MkDocs hook to merge paper markdown files into potm.md based on potm_order.
+"""ProperDocs hook to merge paper markdown files into potm.md based on potm_order.
 
 This hook processes Papers of the Month (POTM) directories by:
 1. Finding all .md files with `merge_potm: true` in the frontmatter
@@ -17,11 +17,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import jinja2
-import mkdocs
-import mkdocs.structure.files as mkfiles
+import properdocs
+import properdocs.structure.files as mkfiles
 import yaml
 
-LOGGER = logging.getLogger("mkdocs")
+LOGGER = logging.getLogger("properdocs")
 
 
 @dataclass
@@ -49,7 +49,7 @@ def find_potm_reviews(files: mkfiles.Files, root_path: str) -> list[PotmReview]:
         if not file.src_path.startswith(root_folder):
             continue
         content = Path(file.abs_src_path).read_text(encoding="utf-8")
-        body, frontmatter = mkdocs.utils.meta.get_data(content)
+        body, frontmatter = properdocs.utils.meta.get_data(content)
         meta = {}
         expected_fields = [
             f.name
@@ -60,7 +60,7 @@ def find_potm_reviews(files: mkfiles.Files, root_path: str) -> list[PotmReview]:
             if field not in frontmatter:
                 msg = f"Error: {file.src_path} is missing '{field}' in frontmatter."
                 LOGGER.error(msg)
-                raise mkdocs.exceptions.Abort(msg)
+                raise properdocs.exceptions.Abort(msg)
             meta[field] = frontmatter.pop(field)
         if frontmatter:
             msg = (
@@ -68,7 +68,7 @@ def find_potm_reviews(files: mkfiles.Files, root_path: str) -> list[PotmReview]:
                 f" For potm reviews, only {expected_fields} are allowed."
             )
             LOGGER.error(msg)
-            raise mkdocs.exceptions.Abort(msg)
+            raise properdocs.exceptions.Abort(msg)
         reviews.append(PotmReview(file=file, body=body, **meta))
     reviews.sort(key=lambda x: x.potm_order)
     return reviews
@@ -113,10 +113,10 @@ def rebase_links(body: str, from_dir: Path, to_dir: Path) -> str:
     return _MD_LINK_RE.sub(_replace, body)
 
 
-TMP_DIR = Path(tempfile.mkdtemp(prefix="mkdocs_merge_potm_"))
+TMP_DIR = Path(tempfile.mkdtemp(prefix="properdocs_merge_potm_"))
 
 
-def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.Files:
+def on_files(files: mkfiles.Files, config: properdocs.config.Config) -> mkfiles.Files:
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     files = mkfiles.Files(files)
 
@@ -132,7 +132,7 @@ def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.File
             continue
         file_path = Path(file.abs_src_path)
         potm_content = file_path.read_text(encoding="utf-8")
-        potm_body, frontmatter = mkdocs.utils.meta.get_data(potm_content)
+        potm_body, frontmatter = properdocs.utils.meta.get_data(potm_content)
         if frontmatter.get("merge_potm") is True:
             # Find all children with the .md extension in the same directory
             reviews = find_potm_reviews(files, file.src_path)
@@ -193,6 +193,6 @@ def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.File
     return files
 
 
-def on_post_build(config: mkdocs.config.Config) -> None:
+def on_post_build(config: properdocs.config.Config) -> None:
     if TMP_DIR.exists():
         shutil.rmtree(TMP_DIR)

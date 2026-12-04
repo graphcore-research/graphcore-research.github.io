@@ -1,4 +1,4 @@
-"""MkDocs hooks to render .md.j2 templates, which can import data using `data: path.yml`.
+"""ProperDocs hooks to render .md.j2 templates, which can import data using `data: path.yml`.
 
 Only render templates from the docs_dir.
 """
@@ -9,15 +9,15 @@ import tempfile
 from pathlib import Path
 
 import jinja2
-import mkdocs
-import mkdocs.structure.files as mkfiles
+import properdocs
+import properdocs.structure.files as mkfiles
 import yaml
 
-LOGGER = logging.getLogger("mkdocs")
-TMP_DIR = Path(tempfile.mkdtemp(prefix="mkdocs_render_page_templates_"))
+LOGGER = logging.getLogger("properdocs")
+TMP_DIR = Path(tempfile.mkdtemp(prefix="properdocs_render_page_templates_"))
 
 
-def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.Files:
+def on_files(files: mkfiles.Files, config: properdocs.config.Config) -> mkfiles.Files:
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     files = mkfiles.Files(files)
 
@@ -32,7 +32,7 @@ def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.File
             continue
 
         template_path = Path(file.abs_src_path)
-        _, frontmatter = mkdocs.utils.meta.get_data(template_path.read_text())
+        _, frontmatter = properdocs.utils.meta.get_data(template_path.read_text())
         data_files = frontmatter.get("data")
         if data_files is None:
             data_files = []
@@ -71,6 +71,6 @@ def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.File
     return files
 
 
-def on_post_build(config: mkdocs.config.Config) -> None:
+def on_post_build(config: properdocs.config.Config) -> None:
     if TMP_DIR.exists():
         shutil.rmtree(TMP_DIR)

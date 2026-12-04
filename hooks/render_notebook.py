@@ -1,11 +1,11 @@
-"""MkDocs hooks to convert `.ipynb` => `.md`."""
+"""ProperDocs hooks to convert `.ipynb` => `.md`."""
 
 import shutil
 import tempfile
 from pathlib import Path
 
-import mkdocs
-import mkdocs.structure.files as mkfiles
+import properdocs
+import properdocs.structure.files as mkfiles
 import nbconvert
 import nbconvert.preprocessors
 
@@ -63,10 +63,10 @@ def notebook_to_markdown(
     return outputs
 
 
-TMP_DIR = Path(tempfile.mkdtemp(prefix="mkdocs_notebook_to_markdown_"))
+TMP_DIR = Path(tempfile.mkdtemp(prefix="properdocs_notebook_to_markdown_"))
 
 
-def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.Files:
+def on_files(files: mkfiles.Files, config: properdocs.config.Config) -> mkfiles.Files:
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     files = mkfiles.Files(files)
 
@@ -92,6 +92,6 @@ def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.File
     return files
 
 
-def on_post_build(config: mkdocs.config.Config) -> None:
+def on_post_build(config: properdocs.config.Config) -> None:
     if TMP_DIR.exists():
         shutil.rmtree(TMP_DIR)

@@ -4,21 +4,20 @@
 
 ## Setup
 
-This site is built using [MkDocs](https://www.mkdocs.org/) with the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme & blog engine, and we recommend [uv](https://docs.astral.sh/uv) to manage the Python environment (or use another tool to install dependencies from `pyproject.toml`).
+This site is built using [ProperDocs](https://properdocs.org/) with the [MaterialX](https://jaywhj.github.io/mkdocs-materialx/) theme & blog engine, and we recommend [uv](https://docs.astral.sh/uv) to manage the Python environment (or use another tool to install dependencies from `pyproject.toml`).
 
 ```sh
 uv sync
-echo 'export NO_MKDOCS_2_WARNING=1' >> .venv/bin/activate
 source .venv/bin/activate
 
 # Start a dev server with autoreload, filtered to a specific post
 # - omit folder-name to build everything, with slower reloads
-# - it's sugar for $ env ONLY=folder-name mkdocs serve --livereload --watch assets
+# - it's sugar for $ env ONLY=folder-name properdocs serve --watch assets
 ./dev.sh folder-name
 
 # Build and test the full static site (optional)
 # - preview with $ python -m http.server -d site
-mkdocs build --strict
+properdocs build --strict
 ```
 
 ### Your first post
@@ -69,7 +68,7 @@ A post is a markdown `.md` file in `pages/posts` and should be placed in its own
 ---
 title: "My post title, which is automatically inserted as a top-level heading"
 date: YYYY-MM-DD
-categories: [Articles]          # must be in categories_allowed in mkdocs.yml
+categories: [Articles]          # must be in categories_allowed in properdocs.yml
 authors: [alias1, alias2, ...]  # must exist in config/authors.yml
 tags: [tag1, tag2, ...]         # see <server>/tags
 slug: my-post-slug              # recommended: gives a permalink of /YYYY-MM-DD-my-post-slug
@@ -160,13 +159,13 @@ See the config at the top of [assets/hiring_banner.js](assets/hiring_banner.js) 
 
 ## Development
 
-MkDocs is a static site generator, which transforms and maps the markdown files, images, templates, css, js to a single folder containing the site. MkDocs is designed as a documentation generation system, but Material for MkDocs adds a blog system, and many convenient plugins that extend the core functionality. We configure and customise it using the `mkdocs.yml` file and add custom hooks in the `hooks/` folder (hooks are a simpler form of plugin).
+ProperDocs is a static site generator, which transforms and maps the markdown files, images, templates, css, js to a single folder containing the site. ProperDocs is designed as a documentation generation system, but MaterialX adds a blog system, and many convenient plugins that extend the core functionality. We configure and customise it using the `properdocs.yml` file and add custom hooks in the `hooks/` folder (hooks are a simpler form of plugin).
 
 File/folder structure:
 
 ```
 ├── pyproject.toml              # Dependencies only
-├── mkdocs.yml                  # Main configuration file
+├── properdocs.yml              # Main configuration file
 ├── assets/                     # Static assets for direct-copy (e.g. images, js) and templates
     ├── papers/                 # Non-arXiv paper hosting
 ├── hooks/                      # Our custom hooks for notebooks, POTM, etc.
@@ -178,5 +177,5 @@ File/folder structure:
     ├── publications.md.j2      # "Our Papers" page template, rendered by [hooks/render_page_template.py](hooks/render_page_template.py)
     ├── publications.data.yml   # "Our Papers" data
     ├── *.md                    # Other standalone pages
-├── site/                       # Generated static site (after `mkdocs build`)
+├── site/                       # Generated static site (after `properdocs build`)
 ```

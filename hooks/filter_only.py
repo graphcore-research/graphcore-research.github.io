@@ -1,4 +1,4 @@
-"""MkDocs hook to filter posts by the ONLY environment variable.
+"""ProperDocs hook to filter posts by the ONLY environment variable.
 
 When the environment variable `ONLY` is set, only files under the `posts/`
 tree whose path contains that string are kept. All other files under
@@ -9,13 +9,13 @@ nothing.
 import logging
 import os
 
-import mkdocs
-import mkdocs.structure.files as mkfiles
+import properdocs
+import properdocs.structure.files as mkfiles
 
-LOGGER = logging.getLogger("mkdocs")
+LOGGER = logging.getLogger("properdocs")
 
 
-def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.Files:
+def on_files(files: mkfiles.Files, config: properdocs.config.Config) -> mkfiles.Files:
     only = os.environ.get("ONLY")
     if not only:
         return files

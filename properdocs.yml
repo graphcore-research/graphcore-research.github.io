@@ -15,7 +15,8 @@ exclude_docs: |
   posts/**/build-scripts/**
 
 theme:
-  name: material
+  name: materialx
+  topbar_style: primary
   custom_dir: assets
   logo: img/gc-symbol-white.png
   favicon: img/favicon.ico
@@ -53,7 +54,8 @@ plugins:
       categories:
         - categories
         - tags
-  - search
+  - search:
+      provider: "lunr"  # pagefind results ordering isn't ideal (fragment load order)
   - social:
       cards_layout: default
       cards_layout_options:

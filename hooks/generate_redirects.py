@@ -6,13 +6,13 @@ import tempfile
 from pathlib import Path
 
 import jinja2
-import mkdocs
-import mkdocs.structure.files as mkfiles
+import properdocs
+import properdocs.structure.files as mkfiles
 
-TMP_DIR = Path(tempfile.mkdtemp(prefix="mkdocs_redirects_"))
+TMP_DIR = Path(tempfile.mkdtemp(prefix="properdocs_redirects_"))
 
 
-def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.Files:
+def on_files(files: mkfiles.Files, config: properdocs.config.Config) -> mkfiles.Files:
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     files = mkfiles.Files(files)
 
@@ -46,7 +46,7 @@ def on_files(files: mkfiles.Files, config: mkdocs.config.Config) -> mkfiles.File
     return files
 
 
-def on_post_build(config: mkdocs.config.Config) -> None:
+def on_post_build(config: properdocs.config.Config) -> None:
     """Clean up temp directory after build"""
     if TMP_DIR.exists():
         shutil.rmtree(TMP_DIR)
