@@ -31,7 +31,7 @@
           <link rel="icon" href="../img/favicon.ico">
         
       
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-materialx-10.2.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-materialx-10.2.3">
     
     
       
@@ -39,7 +39,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.1d60cbd7.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.de7f2082.min.css">
       
     
     
@@ -460,7 +460,9 @@
                 
                   <div class="md-profile md-post__profile">
                     <span class="md-author md-author--long">
-                      <img src="../img/authors/michaelp.jpg" alt="Michael Pearce">
+                      
+                        <img src="../img/authors/michaelp.jpg" alt="Michael Pearce">
+                      
                     </span>
                     <span class="md-profile__description">
                       <strong>
@@ -468,14 +470,18 @@
                           <a href="../author/michaelp/">Michael Pearce</a>
                         
                       </strong>
-                      <br>
-                      Research Scientist
+                      
+                        <br>
+                        Research Scientist
+                      
                     </span>
                   </div>
                 
                   <div class="md-profile md-post__profile">
                     <span class="md-author md-author--long">
-                      <img src="../img/authors/yemanh.jpg" alt="Yeman Brhane Hagos">
+                      
+                        <img src="../img/authors/yemanh.jpg" alt="Yeman Brhane Hagos">
+                      
                     </span>
                     <span class="md-profile__description">
                       <strong>
@@ -483,14 +489,18 @@
                           <a href="../author/yemanh/">Yeman Brhane Hagos</a>
                         
                       </strong>
-                      <br>
-                      Research Scientist
+                      
+                        <br>
+                        Research Scientist
+                      
                     </span>
                   </div>
                 
                   <div class="md-profile md-post__profile">
                     <span class="md-author md-author--long">
-                      <img src="../img/authors/kheerann.jpg" alt="Kheeran Naidu">
+                      
+                        <img src="../img/authors/kheerann.jpg" alt="Kheeran Naidu">
+                      
                     </span>
                     <span class="md-profile__description">
                       <strong>
@@ -498,8 +508,10 @@
                           <a href="../author/kheerann/">Kheeran Naidu</a>
                         
                       </strong>
-                      <br>
-                      Research Scientist
+                      
+                        <br>
+                        Research Scientist
+                      
                     </span>
                   </div>
                 
@@ -862,28 +874,35 @@ Beijing University of Posts and Telecommunications, Nanyang Technological Univer
 <p><em>Hypergraph Construction.</em> They first use the corpus of documents <span class="arithmatex">\(K\)</span> to construct a knowledge hypergraph <span class="arithmatex">\(G = (V, E)\)</span> where, for each document <span class="arithmatex">\(d \in K\)</span>, they do the following:
 1. Extract relational facts <span class="arithmatex">\(\\{(e_i, V_{e_i})\\} \sim \pi_\text{ext}(d)\)</span> using an LLM-based extractor <span class="arithmatex">\(\pi_\text{ext}(d)\)</span>.
 2. For each fact <span class="arithmatex">\((e_i, V_{e_i})\)</span> extracted, add the hyperedge <span class="arithmatex">\(e_i\)</span> to <span class="arithmatex">\(E\)</span> and each of its corresponding entities <span class="arithmatex">\(v \in V_{e_i}\)</span> to <span class="arithmatex">\(V\)</span>.</p>
-<p><em>Hyperedge Retrieval.</em> Then, given any query <span class="arithmatex">\(q\)</span> and an embedding model <span class="arithmatex">\(\phi\)</span>, retrieving from the corpus of documents can be performed directly by retrieving hyperedges from the hypergraph <span class="arithmatex">\(G\)</span> as follows:
-1. Embed the query <span class="arithmatex">\(q\)</span> using <span class="arithmatex">\(\phi\)</span> to get the embedding vector <span class="arithmatex">\(\phi(q)\)</span>. Then, obtain the top-<span class="arithmatex">\(k_E\)</span> hyperedges <span class="arithmatex">\(F_E \subseteq E\)</span> whose embedding vectors using <span class="arithmatex">\(\phi\)</span> are most similar to <span class="arithmatex">\(\phi(q)\)</span>. This makes up the final set of hyperedges retrieved in this step.
-    <div>
-    $$
-    F_E = \text{argmax}<em V="V" _in="\in" v="v">{e \in E}^{k_E}{\text{sim}(\phi(e), \phi(q) )}
-    $$
-    </div>
-2. Extract the entities <span class="arithmatex">\(V_q\)</span> present in the query <span class="arithmatex">\(q\)</span> using an LLM-based extractor and embed them using <span class="arithmatex">\(\phi\)</span> to get a single embedding vector <span class="arithmatex">\(\phi(V_q)\)</span>. Then, obtain the top-<span class="arithmatex">\(k_V\)</span> entities <span class="arithmatex">\(R_V \subseteq V\)</span> whose embedding vectors using <span class="arithmatex">\(\phi\)</span> are most similar to <span class="arithmatex">\(\phi(V_q)\)</span>. Finally, all hyperedges that contain at least one entity in <span class="arithmatex">\(R_V\)</span> are added to the final set of hyperedges retrieved in this step.
-    <div>
-    $$
-    R_V = \text{argmax}</em>(\phi(v), \phi(V_q) )}
-    $$
-    $$
-    F_V = \bigcup_{v \in R_V} {e \in E | v \in V_{e} }
-    $$
-    </div>
-3. All the hyperedges in }^{k_V}{\text{sim<span class="arithmatex">\(E\)</span> are then scored by summing their reciprocal ranks w.r.t. the sets <span class="arithmatex">\(F_V\)</span> and <span class="arithmatex">\(F_E\)</span> where the reciprocal rank is <span class="arithmatex">\(0\)</span> if not present in the corresponding set. Then, using this score, only the top-<span class="arithmatex">\(k\)</span> hyperedges are kept for the final set <span class="arithmatex">\(F^*\)</span> of hyperedges retrieved based on the query <span class="arithmatex">\(q\)</span>.
-    <div>
-    $$
-    F^* = \text{argmax}_{e \in E}^{k}{\frac{1}{\text{rank}(e; F_E)} + \frac{1}{\text{rank}(e; F_V)}}
-    $$
-    </div></p>
+<p><em>Hyperedge Retrieval.</em> Then, given any query <span class="arithmatex">\(q\)</span> and an embedding model <span class="arithmatex">\(\phi\)</span>, retrieving from the corpus of documents can be performed directly by retrieving hyperedges from the hypergraph <span class="arithmatex">\(G\)</span> as follows:</p>
+<ul>
+<li>Embed the query <span class="arithmatex">\(q\)</span> using <span class="arithmatex">\(\phi\)</span> to get the embedding vector <span class="arithmatex">\(\phi(q)\)</span>. Then, obtain the top-<span class="arithmatex">\(k_E\)</span> hyperedges <span class="arithmatex">\(F_E \subseteq E\)</span> whose embedding vectors using <span class="arithmatex">\(\phi\)</span> are most similar to <span class="arithmatex">\(\phi(q)\)</span>. This makes up the final set of hyperedges retrieved in this step.</li>
+</ul>
+<div>
+$$
+F_E = \text{argmax}_{e \in E}^{k_E}\{\text{sim}(\phi(e), \phi(q) )\}
+$$
+</div>
+<ul>
+<li>Extract the entities <span class="arithmatex">\(V_q\)</span> present in the query <span class="arithmatex">\(q\)</span> using an LLM-based extractor and embed them using <span class="arithmatex">\(\phi\)</span> to get a single embedding vector <span class="arithmatex">\(\phi(V_q)\)</span>. Then, obtain the top-<span class="arithmatex">\(k_V\)</span> entities <span class="arithmatex">\(R_V \subseteq V\)</span> whose embedding vectors using <span class="arithmatex">\(\phi\)</span> are most similar to <span class="arithmatex">\(\phi(V_q)\)</span>. Finally, all hyperedges that contain at least one entity in <span class="arithmatex">\(R_V\)</span> are added to the final set of hyperedges retrieved in this step.</li>
+</ul>
+<div>
+$$
+R_V = \text{argmax}_{v \in V}^{k_V}\{\text{sim}(\phi(v), \phi(V_q) )\}
+$$
+$$
+F_V = \bigcup_{v \in R_V} \{e \in E | v \in V_{e} \}
+$$
+</div>
+<ul>
+<li>All the hyperedges in <span class="arithmatex">\(E\)</span> are then scored by summing their reciprocal ranks w.r.t. the sets <span class="arithmatex">\(F_V\)</span> and <span class="arithmatex">\(F_E\)</span> where the reciprocal rank is <span class="arithmatex">\(0\)</span> if not present in the corresponding set. Then, using this score, only the top-<span class="arithmatex">\(k\)</span> hyperedges are kept for the final set <span class="arithmatex">\(F^*\)</span> of hyperedges retrieved based on the query <span class="arithmatex">\(q\)</span>.</li>
+</ul>
+<div>
+$$
+F^* = \text{argmax}_{e \in E}^{k}\{\frac{1}{\text{rank}(e; F_E)} + \frac{1}{\text{rank}(e; F_V)}\}
+$$
+</div>
+
 <p><em>Multi-Step Reasoning Format.</em> Given a query from the user, the LLM-based agent performs multi-step reasoning where, in each step, it starts with a thinking phase (within <code>&lt;thinking&gt;&lt;/thinking&gt;</code> tags) based on the previous context (initialised with the original query) that produces an action to either retrieve or terminate. Retrieving consists of generating an appropriate query (within <code>&lt;query&gt;&lt;/query&gt;</code> tags) that is used to retrieve further knowledge from the hypergraph (outlined above), which is then added to the LLMs context (within <code>&lt;knowledge&gt;&lt;/knowledge&gt;</code> tags). Terminating consists of generating the final answer (within <code>&lt;answer&gt;&lt;/answer&gt;</code> tags).</p>
 <p><em>Rewards for GRPO-based RL.</em> During the RL fine-tuning process, for each training question, the agent uses the current policy to generate <span class="arithmatex">\(N\)</span> possible multi-step reasoning trajectories. The policy is then updated using the <a href="https://arxiv.org/abs/2402.03300">GRPO framework</a> where each step of the trajectory is rewarded for adhering to the above response format and the final step (i.e., upon termination) is rewarded for returning the correct answer.
 In particular, given a <span class="arithmatex">\(T\)</span>-step reasoning trajectory, each appropriately formatted step is given a score of <span class="arithmatex">\(0.5\)</span> with an overall maximum of <span class="arithmatex">\(1.0\)</span>; and, conditioned on a maximum format score of <span class="arithmatex">\(1.0\)</span> with an outputted answer <span class="arithmatex">\(\textbf{ans}_o\)</span>, the answer reward is computed as the token-level F1 score w.r.t. the golden answer <span class="arithmatex">\(\textbf{ans}_g\)</span>. Finally, the score is the sum of both of these rewards subtract <span class="arithmatex">\(1\)</span>.</p>
@@ -902,8 +921,8 @@ $$
 </div>
 <p>where <span class="arithmatex">\(\textbf{I}(.)\)</span> is the indicator function.</p>
 <h3 id="experiments_1">Experiments</h3>
-<p>The authors compare the performance of Graph-R1 on several question-answer datasets using various Qwen2.5 models as the initial pretrained LLM for RL fine-tuning. See Table 2 below (taken from their paper) for the results of their experiments. </p>
-<p>In all experiments, they use <a href="https://arxiv.org/abs/2402.03216"><code>bge-large-en-v1.5</code></a> as the embedding model (i.e., <span class="arithmatex">\(\phi\)</span> mentioned above), and in all runs of Graph-R1 they use <code>gpt-4o-mini</code> for the LLM-based knowledge extractor (i.e., <span class="arithmatex">\(\pi_\text{ext}\)</span> mentioned above). </p>
+<p>The authors compare the performance of Graph-R1 on several question-answer datasets using various Qwen2.5 models as the initial pretrained LLM for RL fine-tuning. See Table 2 below (taken from their paper) for the results of their experiments.</p>
+<p>In all experiments, they use <a href="https://arxiv.org/abs/2402.03216"><code>bge-large-en-v1.5</code></a> as the embedding model (i.e., <span class="arithmatex">\(\phi\)</span> mentioned above), and in all runs of Graph-R1 they use <code>gpt-4o-mini</code> for the LLM-based knowledge extractor (i.e., <span class="arithmatex">\(\pi_\text{ext}\)</span> mentioned above).</p>
 <p><img alt="Table 2. Experiments comparing Graph-R1 to other RAG methods." src="../potm/2025/08/graph-r1/experiments.png" /></p>
 <h3 id="conclusion">Conclusion</h3>
 <p>The authors show that representing the corpus of documents as a knowledge hypergraph increases the representability of the information in the corpus. Furthermore, through their agentic RAG approach, they show that the knowledge hypergraph allows for effective information retrieval in the form of hyperedges. On the other hand, the computational complexity of retrieval from the hypergraph grows linearly w.r.t. the number of hyperedges in the knowledge hypergraph, which is much larger than the number of documents in the corpus and could be inefficient for large corpora.</p>
@@ -1180,11 +1199,13 @@ See <a href="https://arxiv.org/abs/2507.21892" target="_blank">the paper</a> for
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "code": null, "features": ["content.code.copy"], "search": {"options": {"indexUrl": "../search/search_index.json", "offlineIndexUrl": "../search/search_index.js", "suggest": false, "workerUrl": "../assets/javascripts/workers/search.0af6d06b.min.js"}, "provider": "lunr"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.19ace10b.min.js"></script>
+      <script src="../assets/javascripts/bundle.50eacf89.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="../hiring_banner.js"></script>
+      
+        <script src="../assets/document_dates/core/avatar.js"></script>
       
     
   </body>

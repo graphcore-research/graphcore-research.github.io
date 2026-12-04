@@ -31,7 +31,7 @@
           <link rel="icon" href="../img/favicon.ico">
         
       
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-materialx-10.2.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-materialx-10.2.3">
     
     
       
@@ -39,7 +39,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.1d60cbd7.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.de7f2082.min.css">
       
     
     
@@ -471,7 +471,9 @@
                 
                   <div class="md-profile md-post__profile">
                     <span class="md-author md-author--long">
-                      <img src="../img/authors/_default.jpg" alt="Charlie Blake">
+                      
+                        <img src="../img/authors/_default.jpg" alt="Charlie Blake">
+                      
                     </span>
                     <span class="md-profile__description">
                       <strong>
@@ -479,14 +481,18 @@
                           <a href="../author/charlieb/">Charlie Blake</a>
                         
                       </strong>
-                      <br>
-                      Research Engineer
+                      
+                        <br>
+                        Research Engineer
+                      
                     </span>
                   </div>
                 
                   <div class="md-profile md-post__profile">
                     <span class="md-author md-author--long">
-                      <img src="../img/authors/lukar.jpg" alt="Luka Ribar">
+                      
+                        <img src="../img/authors/lukar.jpg" alt="Luka Ribar">
+                      
                     </span>
                     <span class="md-profile__description">
                       <strong>
@@ -494,14 +500,18 @@
                           <a href="../author/lukar/">Luka Ribar</a>
                         
                       </strong>
-                      <br>
-                      Research Scientist
+                      
+                        <br>
+                        Research Scientist
+                      
                     </span>
                   </div>
                 
                   <div class="md-profile md-post__profile">
                     <span class="md-author md-author--long">
-                      <img src="../img/authors/_default.jpg" alt="Josef Dean">
+                      
+                        <img src="../img/authors/_default.jpg" alt="Josef Dean">
+                      
                     </span>
                     <span class="md-profile__description">
                       <strong>
@@ -509,14 +519,18 @@
                           <a href="../author/josefd/">Josef Dean</a>
                         
                       </strong>
-                      <br>
-                      Research Scientist
+                      
+                        <br>
+                        Research Scientist
+                      
                     </span>
                   </div>
                 
                   <div class="md-profile md-post__profile">
                     <span class="md-author md-author--long">
-                      <img src="../img/authors/douglaso.jpg" alt="Douglas Orr">
+                      
+                        <img src="../img/authors/douglaso.jpg" alt="Douglas Orr">
+                      
                     </span>
                     <span class="md-profile__description">
                       <strong>
@@ -524,8 +538,10 @@
                           <a href="../author/douglaso/">Douglas Orr</a>
                         
                       </strong>
-                      <br>
-                      Research Team Lead
+                      
+                        <br>
+                        Research Team Lead
+                      
                     </span>
                   </div>
                 
@@ -721,7 +737,7 @@ Microsoft Azure and Microsoft Research
 <p>They train up to 175B GPT models on H100s, with a 64% speed-up over BF16. Pretty impressive, and a bit faster than Nvidia’s Transformer Engine.</p>
 <p><img alt="A plot with Model Size (B) on the x-axis and Number of GPUs on the y-axis. Two lines showing BF16 and FP8. BF16 requires more GPUs for a given model size vs FP8 (curve underneath)." src="../potm/2023/12/fp8-lm/figure_1.png" /></p>
 <h3 id="background">Background</h3>
-<p>The fact that LLMs can be trained “in FP8” has been <a href="https://arxiv.org/abs/2206.02915">well established</a>{:target="<em>blank" rel="noopener noreferrer"}, but what does this mean? In reality, all FP8 training is _mixed-precision</em> as putting all tensors in FP8 degrades the model. The simplest and most common approach is just to cast linear layers to FP8, gaining the benefit of improved FLOP/s assuming you have hardware with accelerated FP8 arithmetic.</p>
+<p>The fact that LLMs can be trained “in FP8” has been <a href="https://arxiv.org/abs/2206.02915" rel="noopener noreferrer" target="_blank">well established</a>, but what does this mean? In reality, all FP8 training is <em>mixed-precision</em> as putting all tensors in FP8 degrades the model. The simplest and most common approach is just to cast linear layers to FP8, gaining the benefit of improved FLOP/s assuming you have hardware with accelerated FP8 arithmetic.</p>
 <p>However this misses out on a second benefit - reduced memory and bandwidth costs if we can also store/load values in FP8. It’s less clear from previous literature what else you can put in FP8 without things degrading.</p>
 <h3 id="their-method">Their method</h3>
 <p><strong>Gradients</strong></p>
@@ -1105,11 +1121,13 @@ See <a href="https://arxiv.org/abs/2311.00176" target="_blank">the paper</a> for
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "code": null, "features": ["content.code.copy"], "search": {"options": {"indexUrl": "../search/search_index.json", "offlineIndexUrl": "../search/search_index.js", "suggest": false, "workerUrl": "../assets/javascripts/workers/search.0af6d06b.min.js"}, "provider": "lunr"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.19ace10b.min.js"></script>
+      <script src="../assets/javascripts/bundle.50eacf89.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="../hiring_banner.js"></script>
+      
+        <script src="../assets/document_dates/core/avatar.js"></script>
       
     
   </body>
