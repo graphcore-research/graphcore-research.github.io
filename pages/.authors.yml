@@ -2,12 +2,6 @@ authors:
 
   # Research
 
-  albertoc:
-    name: Alberto Cattaneo
-    description: Research Scientist
-    avatar: img/authors/albertoc.jpg
-    team: Research
-
   awf:
     name: Andrew Fitzgibbon
     description: Engineering Fellow
@@ -23,13 +17,13 @@ authors:
   callumm:
     name: Callum McLean
     description: Research Scientist
-    avatar: img/authors/_default.jpg
+    avatar: img/authors/callumm.jpg
     team: Research
 
   carlo:
     name: Carlo Luschi
     description: VP & Head of Research
-    avatar: img/authors/_default.jpg
+    avatar: img/authors/carlo.jpg
     team: Research
 
   danielj:
@@ -50,6 +44,12 @@ authors:
     avatar: img/authors/douglaso.jpg
     team: Research
 
+  eimearo:
+    name: Eimear O'Sullivan
+    description: Senior AI Research Scientist
+    avatar: img/authors/eimearo.jpg
+    team: Research
+
   erikaa:
     name: Erika Aranas
     description: Research Scientist
@@ -62,6 +62,24 @@ authors:
     avatar: img/authors/federicom.jpg
     team: Research
 
+  fionnw:
+    name: Fionn Whelan
+    description: AI Research Scientist
+    avatar: img/authors/_default.jpg
+    team: Research
+
+  jamessm:
+    name: James Smithson
+    description: AI Research Engineer
+    avatar: img/authors/jamessm.jpg
+    team: Research
+
+  jarrodw:
+    name: Jarrod Williams
+    description: Senior AI Research Scientist
+    avatar: img/authors/jarrodw.jpg
+    team: Research
+
   johannav:
     name: Johanna Vielhaben
     description: Research Scientist
@@ -72,12 +90,6 @@ authors:
     name: Kheeran Naidu
     description: Research Scientist
     avatar: img/authors/kheerann.jpg
-    team: Research
-
-  lukar:
-    name: Luka Ribar
-    description: Research Scientist
-    avatar: img/authors/lukar.jpg
     team: Research
 
   lukehg:
@@ -104,12 +116,6 @@ authors:
     avatar: img/authors/_default.jpg
     team: Research
 
-  roberthu:
-    name: Robert Hu
-    description: Research Scientist
-    avatar: img/authors/roberthu.jpg
-    team: Research
-
   samot:
     name: Sam Olesker-Taylor
     description: Research Scientist
@@ -120,6 +126,18 @@ authors:
     name: Tom Cashman
     description: Research Team Lead
     avatar: img/authors/tomca.jpg
+    team: Research
+
+  tomme:
+    name: Tom Meltzer
+    description: Senior AI Research Engineer
+    avatar: img/authors/tomme.jpg
+    team: Research
+
+  tsunyiy:
+    name: Tsun-Yi Yang
+    description: Staff Research Scientist
+    avatar: img/authors/tsunyiy.jpg
     team: Research
 
   yemanh:
@@ -133,19 +151,19 @@ authors:
   alexc:
     name: Alex Cunha
     description: ML Engineer
-    avatar: img/authors/_default.jpg
+    avatar: img/authors/alexc.jpg
     team: Applied AI
 
   alexp:
     name: Alexandre Payot
     description: ML Engineer
-    avatar: img/authors/_default.jpg
+    avatar: img/authors/alexp.jpg
     team: Applied AI
 
   ariannas:
     name: Arianna Saracino
     description: ML Engineering Manager
-    avatar: img/authors/_default.jpg
+    avatar: img/authors/ariannas.jpg
     team: Applied AI
 
   seanc:
@@ -158,12 +176,6 @@ authors:
     name: Sylvain Viguier
     description: Director, Applied AI
     avatar: img/authors/sylvainv.jpg
-    team: Applied AI
-
-  tomp:
-    name: Tom Pollak
-    description: ML Engineer
-    avatar: img/authors/_default.jpg
     team: Applied AI
 
   # Alumni
@@ -180,6 +192,12 @@ authors:
     avatar: img/authors/_default.jpg
     team: Alumni
 
+  lukar:
+    name: Luka Ribar
+    description: Research Scientist
+    avatar: img/authors/lukar.jpg
+    team: Alumni
+
   markp:
     name: Mark Pupilli
     description: Distinguished Engineer
@@ -190,4 +208,22 @@ authors:
     name: Sam Hosegood
     description: Research Scientist
     avatar: img/authors/_default.jpg
+    team: Alumni
+
+  tomp:
+    name: Tom Pollak
+    description: ML Engineer
+    avatar: img/authors/_default.jpg
+    team: Alumni
+
+  albertoc:
+    name: Alberto Cattaneo
+    description: Research Scientist
+    avatar: img/authors/albertoc.jpg
+    team: Alumni
+
+  roberthu:
+    name: Robert Hu
+    description: Research Scientist
+    avatar: img/authors/roberthu.jpg
     team: Alumni
